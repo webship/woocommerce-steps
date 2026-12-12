@@ -521,6 +521,10 @@ Not covered: payment providers, the classic cart and checkout shortcodes (the
 steps read the blocks), the new block-based product editor, and a shop's own
 extensions.
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT
