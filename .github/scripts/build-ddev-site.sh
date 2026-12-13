@@ -16,7 +16,7 @@
 #   PROJECT_NAME         the DDEV project name                          (default woocommercesteps)
 #   SITE_DIR             the project folder                             (default a new temporary folder)
 #   WORDPRESS_VERSION    the WordPress release                          (default latest)
-#   WOOCOMMERCE_VERSION  the WooCommerce release, from the directory    (default the latest stable)
+#   WOOCOMMERCE_VERSION  the WooCommerce release, from the directory    (default 11.2.3, see #12)
 #   PHP_VERSION          the PHP of the web container                   (default 8.4)
 #   SITE_TITLE           the name of the shop                           (default Webship Store)
 #   RESET_ONLY           1: build nothing; put the shop in SITE_DIR back as the build left it, after a
@@ -37,7 +37,8 @@ exec < /dev/null
 
 PROJECT_NAME="${PROJECT_NAME:-woocommercesteps}"
 WORDPRESS_VERSION="${WORDPRESS_VERSION:-latest}"
-WOOCOMMERCE_VERSION="${WOOCOMMERCE_VERSION:-}"
+# 11.3.0 fails to activate from WP-CLI on a new site (#12): the last release the suite passed on.
+WOOCOMMERCE_VERSION="${WOOCOMMERCE_VERSION:-11.2.3}"
 PHP_VERSION="${PHP_VERSION:-8.4}"
 SITE_TITLE="${SITE_TITLE:-Webship Store}"
 PASSWORD='dD.123123ddd'
