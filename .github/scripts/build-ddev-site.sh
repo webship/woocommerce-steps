@@ -83,7 +83,13 @@ ddev wp core install --url="$SITE_URL" --title="$SITE_TITLE" \
   --admin_user=administrator --admin_password="$PASSWORD" --admin_email=administrator@example.com --skip-email
 ddev wp rewrite structure '/%postname%/'
 
-ddev wp plugin install woocommerce ${WOOCOMMERCE_VERSION:+--version="$WOOCOMMERCE_VERSION"} --activate
+ddev wp plugin install woocommerce ${WOOCOMMERCE_VERSION:+--version="$WOOCOMMERCE_VERSION"}
+# Activated through the option, then installed by WooCommerce itself: "wp plugin activate" loads the plugin in
+# a sandbox first, and on a new site WooCommerce queries its tables there before they exist, which fails the
+# activation on CI ("The plugin generated unexpected output", #12).
+ddev wp option update active_plugins '["woocommerce/woocommerce.php"]' --format=json
+ddev wp eval 'WC_Install::install();' 2>&1 | grep -v "^WordPress database error" || true
+ddev wp plugin is-active woocommerce
 # WooCommerce sets a new shop up on the first visit of its administration (orders in their own tables,
 # the new e-mails, the "coming soon" page): done now, so the shop does not change under the first scenario.
 ddev wp eval 'WC_Install::newly_installed();'
@@ -107,6 +113,7 @@ ddev wp option update woocommerce_allow_tracking no
 # importer reads the file as a person does in Tools > Import; it is removed again afterwards. Price
 # sorting and the filters read the product lookup tables, which an import does not fill.
 ddev wp plugin install wordpress-importer --activate
+ddev wp plugin is-active wordpress-importer
 ddev wp import wp-content/plugins/woocommerce/sample-data/sample_products.xml --authors=skip --quiet
 ddev wp plugin uninstall wordpress-importer --deactivate
 wc_cli tool run regenerate_product_lookup_tables > /dev/null
