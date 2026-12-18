@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/woocommerce-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/woocommerce-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/woocommerce-steps) · [GitHub](https://github.com/webship/woocommerce-steps) · [Issues](https://github.com/webship/woocommerce-steps/issues) · [Releases](https://github.com/webship/woocommerce-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/woocommerce-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing shops on WordPress with WooCommerce, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation
 harness built on Playwright and Cucumber-js.
@@ -168,10 +172,14 @@ Not tested: payment providers (only the offline methods, which need no account a
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/woocommerce-steps
+npm install --save-dev webship-js @webship-js/woocommerce-steps
 ```
 
 npm installs `@webship-js/wordpress-steps` with it. List only this pack's step files in `cucumber.js`: it loads the WordPress pack's itself. A project that also lists the WordPress pack's glob is fine while npm installed one copy of it (Node loads a file once); a second, nested copy (the project pins another release line of the WordPress pack) would register every WordPress step twice, so drop that glob then.
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-woocommerce`](https://webship.co/docs/webship-workspace/1.0.x/plugins/woocommerce) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-woocommerce#install).
 
 ## Quick start
 
@@ -281,6 +289,18 @@ what the shop decides.
   feature never names an order number.
 - **Failures say what was found.** `Expected the cart order total "$99.00", but
   it reads "$23.00".` with a hint on where to look.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of WooCommerce (the build makes them with its own tools).
+
+| User | Role in WooCommerce | What they can do |
+| --- | --- | --- |
+| `admin` | administrator | Everything, the shop and the site |
+| `shop_manager` | shop_manager | Products, orders, coupons, reports and shop settings |
+| `customer` | customer | Own account, orders and addresses |
+
+Roles as WooCommerce documents them: https://woocommerce.com/document/roles-capabilities/
 
 ## Accounts
 
