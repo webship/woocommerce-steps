@@ -263,7 +263,9 @@ Then(/^the product list should be on page (\d+)$/, async function (number) {
  */
 When(/^(I |we )*add "([^"]*)" to the cart from the product list$/, async function (pronounCase, name) {
   await productInList(this, name);
-  const button = this.page.locator('main').getByRole('button', { name: new RegExp(`^Add to cart: .${String(name).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}.$`) }).first();
+  // The button's name is "Add to cart: “<product>”", and once the product is in the cart (WooCommerce 11.4
+  // and later) "<n> in cart, Add to cart: “<product>”": the button is the same one before and after the click.
+  const button = this.page.locator('main').getByRole('button', { name: new RegExp(`^(?:\\d+ in cart, )?Add to cart: .${String(name).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}.$`) }).first();
   if (!(await button.count())) {
     // The buttons of this product's own item: "Hoodie" is also a part of "Hoodie with Logo".
     const links = await this.page.evaluate((wanted) => {
